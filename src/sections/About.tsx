@@ -18,12 +18,12 @@ export default function About() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7 }}
         >
-          <span className="mb-4 inline-block rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-4 py-1.5 text-[11px] font-bold tracking-[0.24em] text-[#d4af37]">
+          <span className="mb-4 inline-block rounded-full border border-[#d4af37]/40 bg-[#d4af37]/12 px-4 py-1.5 text-[11px] font-bold tracking-[0.24em] text-[var(--gold-ink)]">
             {t('about.kicker')}
           </span>
-          <h2 className="font-display text-3xl font-extrabold text-white sm:text-5xl">{t('about.title')}</h2>
-          <p className="mt-5 leading-relaxed text-white/65">{t('about.p1')}</p>
-          <p className="mt-4 leading-relaxed text-white/65">{t('about.p2')}</p>
+          <h2 className="font-display text-3xl font-extrabold text-foreground sm:text-5xl">{t('about.title')}</h2>
+          <p className="mt-5 leading-relaxed text-muted-foreground">{t('about.p1')}</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">{t('about.p2')}</p>
           <div className="mt-7 flex flex-wrap gap-2.5">
             {hubs.map((h, i) => (
               <span
@@ -31,7 +31,7 @@ export default function About() {
                 className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold ${
                   i === 0
                     ? 'bg-[#d4af37] text-black'
-                    : 'border border-white/15 bg-white/[0.04] text-white/70'
+                    : 'border border-border bg-card text-foreground'
                 }`}
               >
                 <MapPin size={12} />
@@ -42,17 +42,17 @@ export default function About() {
 
           {/* Mission & Vision */}
           <div className="mt-9 grid gap-4 sm:grid-cols-2">
-            <div className="relative overflow-hidden rounded-2xl border border-[#d4af37]/25 bg-[#d4af37]/[0.05] p-5">
-              <span className="mb-3 block text-[10px] font-bold tracking-[0.26em] text-[#d4af37]">
+            <div className="relative overflow-hidden rounded-2xl border border-[#d4af37]/35 bg-[#d4af37]/[0.08] p-5">
+              <span className="mb-3 block text-[10px] font-bold tracking-[0.26em] text-[var(--gold-ink)]">
                 {t('about.mission.t')}
               </span>
-              <p className="text-[13px] leading-relaxed text-white/70">{t('about.mission.d')}</p>
+              <p className="text-[13px] leading-relaxed text-muted-foreground">{t('about.mission.d')}</p>
             </div>
-            <div className="relative overflow-hidden rounded-2xl border border-[#00e6a1]/25 bg-[#00e6a1]/[0.05] p-5">
-              <span className="mb-3 block text-[10px] font-bold tracking-[0.26em] text-[#00e6a1]">
+            <div className="relative overflow-hidden rounded-2xl border border-[#0d9668]/30 bg-[#0d9668]/[0.07] p-5">
+              <span className="mb-3 block text-[10px] font-bold tracking-[0.26em] text-[var(--emerald-ink)]">
                 {t('about.vision.t')}
               </span>
-              <p className="text-[13px] leading-relaxed text-white/70">{t('about.vision.d')}</p>
+              <p className="text-[13px] leading-relaxed text-muted-foreground">{t('about.vision.d')}</p>
             </div>
           </div>
         </motion.div>
@@ -68,21 +68,21 @@ export default function About() {
           <img
             src="/media/case-ballroom.webp"
             alt="ElitePro gala production"
-            className="col-span-2 aspect-[16/10] w-full rounded-2xl border border-white/10 object-cover object-[center_68%]"
+            className="col-span-2 aspect-[16/10] w-full rounded-2xl border border-border object-cover object-[center_68%] shadow-lg"
           />
           <img
             src="/media/case-svp-portrait.webp"
             alt="Executive portrait installation"
-            className="aspect-[3/4] w-full rounded-2xl border border-white/10 object-cover"
+            className="aspect-[3/4] w-full rounded-2xl border border-border object-cover shadow-lg"
           />
           <img
             src="/media/case-golden-sculpture.webp"
             alt="Golden structural sculpture"
-            className="aspect-[3/4] w-full rounded-2xl border border-white/10 object-cover"
+            className="aspect-[3/4] w-full rounded-2xl border border-border object-cover shadow-lg"
           />
           <div className="glass-gold absolute -bottom-4 start-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5">
             <span className="anim-pulse-dot h-2 w-2 rounded-full bg-[#00e6a1]" />
-            <span className="text-[10px] font-bold tracking-[0.2em] text-[#d4af37]">
+            <span className="text-[10px] font-bold tracking-[0.2em] text-[var(--gold-ink)]">
               {t('loc.dammam')} · {t('loc.riyadh')} · {t('loc.jeddah')} · {t('loc.dubai')}
             </span>
           </div>

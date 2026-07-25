@@ -60,7 +60,7 @@ export default function App() {
 
   return (
     <I18nProvider>
-      <div className="min-h-screen text-white">
+      <div className="min-h-screen bg-background text-foreground">
         <AnimatePresence>{intro && <Preloader onDone={finishIntro} />}</AnimatePresence>
         <Cursor />
         <ScrollProgress />

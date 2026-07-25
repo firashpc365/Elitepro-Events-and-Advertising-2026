@@ -63,11 +63,11 @@ export default function CapabilitiesPillars() {
           transition={{ duration: 0.7 }}
           className="mb-12 max-w-2xl"
         >
-          <span className="mb-4 inline-block rounded-full border border-[#00e6a1]/30 bg-[#00e6a1]/10 px-4 py-1.5 text-[11px] font-bold tracking-[0.24em] text-[#00e6a1]">
+          <span className="mb-4 inline-block rounded-full border border-[#0d9668]/35 bg-[#0d9668]/10 px-4 py-1.5 text-[11px] font-bold tracking-[0.24em] text-[var(--emerald-ink)]">
             {t('cap.kicker')}
           </span>
-          <h2 className="font-display text-3xl font-extrabold text-white sm:text-5xl">{t('cap.title')}</h2>
-          <p className="mt-4 text-white/60">{t('cap.sub')}</p>
+          <h2 className="font-display text-3xl font-extrabold text-foreground sm:text-5xl">{t('cap.title')}</h2>
+          <p className="mt-4 text-muted-foreground">{t('cap.sub')}</p>
         </motion.div>
 
         {/* Expanding cinematic cards */}
@@ -206,7 +206,7 @@ export default function CapabilitiesPillars() {
         </motion.div>
 
         {/* Hint */}
-        <p className="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30">
+        <p className="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground/70">
           {t('pillar.expand')}
         </p>
       </div>

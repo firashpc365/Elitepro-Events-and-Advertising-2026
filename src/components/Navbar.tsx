@@ -50,19 +50,21 @@ export default function Navbar() {
 
   const go = () => setOpen(false)
 
+  const onLight = scrolled && !open
+
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled && !open ? 'glass border-b border-white/5 py-2' : 'bg-transparent py-4'
+          onLight ? 'glass border-b border-border py-2' : 'bg-transparent py-4'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-8">
           <a href="#top" className="flex items-center gap-3" onClick={go}>
             <img src="/media/logo.png" alt="ElitePro Events & Advertising" className="h-10 w-auto" />
             <div className="hidden leading-tight sm:block">
-              <span className="font-display text-sm font-bold tracking-[0.22em] text-white">ELITEPRO</span>
-              <span className="block text-[10px] font-medium tracking-[0.18em] text-white/50">
+              <span className={`font-display text-sm font-bold tracking-[0.22em] transition-colors ${onLight ? 'text-foreground' : 'text-white'}`}>ELITEPRO</span>
+              <span className={`block text-[10px] font-medium tracking-[0.18em] transition-colors ${onLight ? 'text-muted-foreground' : 'text-white/50'}`}>
                 {lang === 'ar' ? 'للفعاليات والإعلان' : 'EVENTS & ADVERTISING'}
               </span>
             </div>
@@ -70,11 +72,11 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             {/* EN | AR switcher */}
-            <div className="glass flex items-center rounded-full p-1 text-xs font-semibold">
+            <div className={`flex items-center rounded-full p-1 text-xs font-semibold ${onLight ? 'glass' : 'glass-dark'}`}>
               <button
                 onClick={() => setLang('en')}
                 className={`rounded-full px-3 py-1.5 transition-all ${
-                  lang === 'en' ? 'bg-[#d4af37] text-black' : 'text-white/60 hover:text-white'
+                  lang === 'en' ? 'bg-[#d4af37] text-black' : onLight ? 'text-muted-foreground hover:text-foreground' : 'text-white/60 hover:text-white'
                 }`}
               >
                 EN
@@ -82,7 +84,7 @@ export default function Navbar() {
               <button
                 onClick={() => setLang('ar')}
                 className={`rounded-full px-3 py-1.5 transition-all ${
-                  lang === 'ar' ? 'bg-[#d4af37] text-black' : 'text-white/60 hover:text-white'
+                  lang === 'ar' ? 'bg-[#d4af37] text-black' : onLight ? 'text-muted-foreground hover:text-foreground' : 'text-white/60 hover:text-white'
                 }`}
               >
                 AR
@@ -92,16 +94,16 @@ export default function Navbar() {
             {/* Sandwich trigger */}
             <button
               onClick={() => setOpen(true)}
-              className="group glass flex items-center gap-2.5 rounded-full px-4 py-2.5 text-white transition-all hover:border-[#d4af37]/40"
+              className={`group flex items-center gap-2.5 rounded-full px-4 py-2.5 transition-all hover:border-[#d4af37]/40 ${onLight ? 'glass text-foreground' : 'glass-dark text-white'}`}
               aria-label={t('nav.menu')}
             >
-              <span className="hidden text-xs font-bold tracking-[0.18em] text-white/70 transition-colors group-hover:text-white sm:block">
+              <span className={`hidden text-xs font-bold tracking-[0.18em] transition-colors sm:block ${onLight ? 'text-muted-foreground group-hover:text-foreground' : 'text-white/70 group-hover:text-white'}`}>
                 {t('nav.menu')}
               </span>
               <span className="flex flex-col items-end gap-[5px]">
-                <span className="h-[2px] w-5 rounded-full bg-white transition-all duration-300 group-hover:w-6 group-hover:bg-[#d4af37]" />
+                <span className={`h-[2px] w-5 rounded-full transition-all duration-300 group-hover:w-6 group-hover:bg-[#d4af37] ${onLight ? 'bg-foreground' : 'bg-white'}`} />
                 <span className="h-[2px] w-6 rounded-full bg-[#d4af37]" />
-                <span className="h-[2px] w-3.5 rounded-full bg-white transition-all duration-300 group-hover:w-6 group-hover:bg-[#d4af37]" />
+                <span className={`h-[2px] w-3.5 rounded-full transition-all duration-300 group-hover:w-6 group-hover:bg-[#d4af37] ${onLight ? 'bg-foreground' : 'bg-white'}`} />
               </span>
             </button>
           </div>
@@ -242,7 +244,7 @@ export default function Navbar() {
                   <ArrowUpRight size={20} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 rtl:rotate-180" />
                 </a>
 
-                <div className="glass rounded-2xl p-5">
+                <div className="glass-dark rounded-2xl p-5">
                   <span className="mb-3 block text-[10px] font-bold uppercase tracking-[0.24em] text-[#00e6a1]">
                     {t('footer.contact')}
                   </span>
@@ -256,7 +258,7 @@ export default function Navbar() {
                   </a>
                 </div>
 
-                <div className="glass rounded-2xl p-5">
+                <div className="glass-dark rounded-2xl p-5">
                   <span className="mb-3 block text-[10px] font-bold uppercase tracking-[0.24em] text-[#00e6a1]">
                     {t('footer.hubs')}
                   </span>

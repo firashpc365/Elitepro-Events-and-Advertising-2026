@@ -4,34 +4,38 @@
 
 @layer base {
   :root {
-    --background: 215 65% 11%;
-    --foreground: 0 0% 100%;
-    --card: 214 55% 14%;
-    --card-foreground: 0 0% 100%;
-    --popover: 214 55% 14%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 45 65% 52%;
-    --primary-foreground: 0 0% 2%;
-    --secondary: 212 50% 20%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 212 50% 20%;
-    --muted-foreground: 213 25% 65%;
-    --accent: 160 100% 45%;
-    --accent-foreground: 0 0% 2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 213 40% 24%;
-    --input: 213 40% 24%;
-    --ring: 45 65% 52%;
-    --radius: 0.75rem;
+    --background: 40 33% 98%;
+    --foreground: 216 44% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 216 44% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 44% 14%;
+    --primary: 43 60% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 24% 94%;
+    --secondary-foreground: 216 44% 14%;
+    --muted: 40 20% 95%;
+    --muted-foreground: 216 16% 42%;
+    --accent: 162 72% 34%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 22% 90%;
+    --input: 216 22% 90%;
+    --ring: 43 60% 45%;
+    --radius: 0.9rem;
 
+    /* Brand palette — refined for a light, airy surface */
     --royal-deep: #0a192f;
     --royal-mid: #002b49;
-    --royal-card: #0d2137;
-    --royal-line: #1c3a5e;
+    --royal-card: #ffffff;
+    --royal-line: #e6e2d6;
     --sapphire: #2f6bff;
     --gold: #d4af37;
+    --gold-ink: #9a7616;   /* readable gold for text on light */
     --emerald: #00e6a1;
+    --emerald-ink: #0d9668; /* readable emerald for text on light */
+    --ink: #132033;
   }
 
   * {
@@ -53,9 +57,11 @@
     @apply text-foreground antialiased;
     font-family: 'Plus Jakarta Sans', 'Inter', 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
     background:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(47, 107, 255, 0.14), transparent 60%),
-      linear-gradient(180deg, var(--royal-deep) 0%, var(--royal-mid) 55%, var(--royal-deep) 100%);
-    background-color: var(--royal-deep);
+      radial-gradient(ellipse 70% 45% at 12% -8%, rgba(47, 107, 255, 0.07), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 92% 4%, rgba(0, 230, 161, 0.07), transparent 62%),
+      radial-gradient(ellipse 80% 50% at 50% 108%, rgba(212, 175, 55, 0.08), transparent 60%),
+      linear-gradient(180deg, #fbf9f4 0%, #f6f3ec 100%);
+    background-color: #fbf9f4;
     background-attachment: fixed;
     overflow-x: hidden;
   }
@@ -75,8 +81,8 @@
   }
 
   ::selection {
-    background: rgba(212, 175, 55, 0.35);
-    color: #fff;
+    background: rgba(212, 175, 55, 0.28);
+    color: var(--ink);
   }
 
   /* ---- Custom sleek scrollbar ---- */
@@ -84,40 +90,48 @@
     width: 9px;
   }
   ::-webkit-scrollbar-track {
-    background: #081222;
+    background: #ece7dc;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #2f6bff 0%, #d4af37 100%);
+    background: linear-gradient(180deg, #d4af37 0%, #0d9668 100%);
     border-radius: 8px;
-    border: 2px solid #081222;
-    box-shadow: 0 0 10px rgba(47, 107, 255, 0.55);
+    border: 2px solid #ece7dc;
   }
   ::-webkit-scrollbar-thumb:hover {
-    box-shadow: 0 0 16px rgba(212, 175, 55, 0.8);
+    background: linear-gradient(180deg, #c49f2a 0%, #0a805a 100%);
   }
   html {
     scrollbar-width: thin;
-    scrollbar-color: #2f6bff #081222;
+    scrollbar-color: #d4af37 #ece7dc;
   }
 }
 
 @layer utilities {
   .glass {
-    background: rgba(13, 33, 55, 0.55);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(19, 32, 51, 0.08);
+    box-shadow: 0 10px 34px -20px rgba(19, 32, 51, 0.28);
+  }
+
+  /* Dark glass — for use over the video hero / dark surfaces only */
+  .glass-dark {
+    background: rgba(13, 33, 55, 0.42);
     backdrop-filter: blur(18px) saturate(150%);
     -webkit-backdrop-filter: blur(18px) saturate(150%);
-    border: 1px solid rgba(120, 170, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.16);
   }
 
   .glass-gold {
-    background: rgba(212, 175, 55, 0.08);
+    background: rgba(212, 175, 55, 0.12);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid rgba(212, 175, 55, 0.25);
+    border: 1px solid rgba(212, 175, 55, 0.35);
   }
 
   .text-gold-gradient {
-    background: linear-gradient(115deg, #f5e6b8 0%, #d4af37 40%, #a8842a 70%, #f5e6b8 100%);
+    background: linear-gradient(115deg, #b8901f 0%, #d4af37 38%, #8a6d1c 70%, #b8901f 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -248,8 +262,8 @@ html[dir='rtl'] .ticker-track {
 
 .bg-grid-tech {
   background-image:
-    linear-gradient(rgba(47, 107, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(47, 107, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(19, 32, 51, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 32, 51, 0.045) 1px, transparent 1px);
   background-size: 72px 72px;
   animation: grid-pan 10s linear infinite;
 }
@@ -262,11 +276,12 @@ html[dir='rtl'] .ticker-track {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1px solid rgba(212, 175, 55, 0.65);
+  border: 1.5px solid rgba(154, 118, 22, 0.6);
   pointer-events: none;
   z-index: 60;
   transform: translate(-50%, -50%);
   transition: width 0.2s ease, height 0.2s ease;
+  mix-blend-mode: multiply;
 }
 
 @media (pointer: coarse) {

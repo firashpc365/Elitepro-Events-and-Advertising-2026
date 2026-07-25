@@ -131,7 +131,7 @@ export default function Hero() {
       {needsTap && (
         <button
           onClick={manualPlay}
-          className="glass absolute start-1/2 top-1/2 z-20 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-all hover:scale-110 hover:border-[#d4af37]/50"
+          className="glass-dark absolute start-1/2 top-1/2 z-20 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-all hover:scale-110 hover:border-[#d4af37]/50"
           aria-label="Play video"
         >
           <Play size={28} className="ms-1 fill-[#d4af37] text-[#d4af37]" />
@@ -198,7 +198,7 @@ export default function Hero() {
           </MagneticButton>
           <MagneticButton
             href="#work"
-            className="glass flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-bold text-white hover:border-[#00e6a1]/40 hover:bg-white/10 sm:w-auto"
+            className="glass-dark flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-bold text-white hover:border-[#00e6a1]/40 hover:bg-white/10 sm:w-auto"
           >
             <Images size={16} className="text-[#00e6a1]" />
             {t('hero.cta2')}
@@ -234,13 +234,13 @@ export function HeroMetrics() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 1.2 }}
     >
-      <div className="glass mx-auto grid max-w-6xl grid-cols-2 divide-x divide-white/5 rounded-2xl shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] lg:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-border rounded-2xl border border-border bg-card shadow-[0_30px_70px_-40px_rgba(19,32,51,0.45)] lg:grid-cols-4">
         {metrics.map((m) => (
           <div key={m.label} className="flex flex-col items-center gap-1 px-2 py-4 sm:px-4 sm:py-5">
-            <span className="font-display text-xl font-extrabold text-white sm:text-3xl">
+            <span className="font-display text-xl font-extrabold sm:text-3xl">
               <CountUp end={m.value} suffix={m.suffix} className="text-gold-gradient" />
             </span>
-            <span className="text-center text-[9px] font-semibold uppercase leading-tight tracking-[0.1em] text-white/50 sm:text-xs sm:tracking-[0.18em]">
+            <span className="text-center text-[9px] font-semibold uppercase leading-tight tracking-[0.1em] text-muted-foreground sm:text-xs sm:tracking-[0.18em]">
               {m.label}
             </span>
           </div>
